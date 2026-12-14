@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شطرنج الخارق</title>
+<meta name="claude:search" content="شطرنج الخارق: لعبة استراتيجية بين لاعبين على رقعة 8×8 مستوحاة من الشطرنج، بقطع على شكل قطع الشطرنج وقدرات خاصة ونظام طاقة ونقاط Nexus في المركز. العب ضد ذكاء اصطناعي بثلاثة مستويات أو ضد صديق على الجهاز نفسه، مع تبييت وخطوة مزدوجة للجندي. رقعة خشبية بإطار داكن وواجهة عربية.">
+<meta name="description" content="العب شطرنج الخارق مجانًا: شطرنج بقدرات خاصة وطاقة ونقاط سيطرة في المركز، ضد الذكاء الاصطناعي أو مع صديق.">
+<meta name="theme-color" content="#26221d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta property="og:title" content="العب شطرنج الخارق">
+<meta property="og:description" content="شطرنج بقدرات خاصة وطاقة ونقاط سيطرة في المركز.">
+<meta property="og:image" content="og.png">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e2d8,#15171b);--ink:light-dark(#1b1c20,#ece7dc);--mute:light-dark(#5b5750,#a39e93);--panel:light-dark(#f7f4ee,#1f2228);--line:light-dark(#d2cabc,#323640);--acc:light-dark(#0b8274,#2fc7b2);--hot:light-dark(#c3321d,#ff6b52);--rim:#26221d;--sqL:light-dark(#e6d9bf,#d2c2a3);--sqD:light-dark(#b9996f,#9e8160)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,.cell:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="p1" viewBox="0 0 100 100"><g fill="var(--tok)" stroke="var(--rimc)" stroke-width="3.5" stroke-linejoin="round"><path d="M25 89c0-9 7-13 16-14 2-7 3-13 3-19h12c0 6 1 12 3 19 9 1 16 5 16 14z"/><rect x="36" y="50" width="28" height="8" rx="4"/><circle cx="50" cy="36" r="13"/></g></symbol>
+  <symbol id="p5" viewBox="0 0 100 100"><g fill="var(--tok)" stroke="var(--rimc)" stroke-width="3.5" stroke-linejoin="round"><path d="M20 90v-5c0-4 3-6 7-6h46c4 0 7 2 7 6v5z"/><path d="M30 79l3-37h34l3 37z"/><path d="M26 42V16h10v8h9v-8h10v8h9v-8h10v26z"/></g><path d="M34 42h32M32 70h36" fill="none" stroke="var(--gly)" stroke-width="2.5" stroke-opacity=".55"/></symbol>
+  <symbol id="p3" viewBox="0 0 100 100"><g fill="var(--tok)" stroke="var(--rimc)" stroke-width="3.5" stroke-linejoin="round"><path d="M22 90c0-5 4-7 9-7h38c5 0 9 2 9 7z"/><path d="M33 83c2-7 5-11 8-15h18c3 4 6 8 8 15z"/><rect x="35" y="61" width="30" height="8" rx="4"/><path d="M50 17C37 27 32 39 34 50c1 6 4 10 7 11h18c3-1 6-5 7-11 2-11-3-23-16-33z"/><circle cx="50" cy="13" r="5.5"/></g><path d="M57 29 46 44" fill="none" stroke="var(--gly)" stroke-width="3.5" stroke-linecap="round"/></symbol>
+  <symbol id="p4" viewBox="0 0 100 100"><g fill="var(--tok)" stroke="var(--rimc)" stroke-width="3.5" stroke-linejoin="round"><path d="M22 90c0-5 4-7 9-7h40c5 0 9 2 9 7z"/><path d="M71 83c3-17 4-33-3-46-4-8-10-14-15-17l-3-9-6 8c-10 2-17 9-21 17l-9 14c-2 4 1 9 6 8l7-2c3 2 9 2 13-3 2-1 4-1 5 1-3 9-12 15-16 29z"/></g><circle cx="40" cy="33" r="3" fill="var(--gly)"/><path d="M66 38c3 12 3 27 0 41" fill="none" stroke="var(--gly)" stroke-width="2.5" stroke-opacity=".55"/></symbol>
+  <symbol id="p2" viewBox="0 0 100 100"><g fill="var(--tok)" stroke="var(--rimc)" stroke-width="3.5" stroke-linejoin="round"><path d="M20 90c0-5 4-7 9-7h42c5 0 9 2 9 7z"/><path d="M30 83 20 33l12 22 4-29 8 26 6-30 6 30 8-26 4 29 12-22-10 50z"/><rect x="27" y="71" width="46" height="8" rx="4"/><circle cx="20" cy="31" r="4.5"/><circle cx="36" cy="24" r="4.5"/><circle cx="50" cy="20" r="4.5"/><circle cx="64" cy="24" r="4.5"/><circle cx="80" cy="31" r="4.5"/></g></symbol>
+  <symbol id="p6" viewBox="0 0 100 100"><g fill="var(--tok)" stroke="var(--rimc)" stroke-width="3.5" stroke-linejoin="round"><path d="M20 90c0-5 4-7 9-7h42c5 0 9 2 9 7z"/><path d="M46 8h8v7h7v7h-7v10h-8V22h-7v-7h7z"/><path d="M40 55c0-12 4-21 10-23 6 2 10 11 10 23z"/><path d="M30 83c-6-10-11-22-6-31 5-8 17-8 26 2 9-10 21-10 26-2 5 9 0 21-6 31z"/><rect x="27" y="71" width="46" height="8" rx="4"/></g><path d="M50 55v14" fill="none" stroke="var(--gly)" stroke-width="2.5" stroke-opacity=".55"/></symbol>
+  <symbol id="seal" viewBox="0 0 100 100"><polygon points="35,10 65,10 90,35 90,65 65,90 35,90 10,65 10,35" fill="var(--sf)" fill-opacity=".5" stroke="var(--hot)" stroke-width="5"/><path d="M37 37l26 26M63 37 37 63" stroke="var(--hot)" stroke-width="7" stroke-linecap="round"/></symbol>
+  <symbol id="bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M13 2 4 14h6l-1 8 9-12h-6z"/></symbol>
+</svg>
+
+<style>
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1240px;margin:0 auto;padding:18px 16px 10px}
+.top h1{font-size:clamp(30px,6vw,46px);letter-spacing:.5px}
+.top h1 span{color:var(--acc)}
+.top p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:500}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+</style>
+<nav class="sitenav" aria-label="روابط الموقع"><a class="brand" href="./"><img src="icons/icon-192.png" alt="" width="28" height="28">شطرنج الخارق</a><span class="links"><a href="./">الرئيسية</a><a href="rules.html">القواعد</a><button class="install" id="bInstall" hidden>ثبّت التطبيق</button></span></nav>
+<header class="top">
+  <div>
+    <h1>شطرنج <span>الخارق</span></h1>
+    <p id="sub">نموذج أولي قابل للعب</p>
+  </div>
+  <div class="ctl">
+    <button class="btn pri" id="bNew">مباراة جديدة</button>
+    <button class="btn" id="bUndo">تراجع</button>
+    <button class="btn" id="bFlip">قلب الرقعة</button>
+  </div>
+</header>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px 24px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.wrap{grid-template-columns:minmax(0,600px) minmax(0,1fr);align-items:start}}
+.play{display:grid;gap:10px}
+.bar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--line);min-height:52px;flex-wrap:wrap}
+.bar.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.who{display:flex;align-items:center;gap:8px;font-weight:700}
+.who svg{width:26px;height:26px}
+.en{display:flex;align-items:center;gap:4px;margin-inline-start:auto}
+.en i{width:14px;height:20px;border-radius:4px;background:var(--line);display:block}
+.en i.f{background:var(--acc)}
+.en svg{width:16px;height:16px;color:var(--acc)}
+.chip{font-size:13px;padding:2px 8px;border-radius:99px;border:1px solid var(--acc);color:var(--acc);white-space:nowrap}
+.caps{display:flex;flex-wrap:wrap;gap:1px;width:100%}
+.caps svg{width:18px;height:18px}
+.caps:empty{display:none}
+</style>
+<main class="wrap">
+<section class="play" aria-label="الرقعة">
+  <div class="bar" id="barTop"></div>
+
+<style>
+.frame{position:relative;direction:ltr;background:var(--rim);border-radius:14px;padding:8px 8px 4px 4px;display:grid;grid-template-columns:16px minmax(0,1fr);grid-template-rows:auto 16px;box-shadow:0 10px 30px rgb(0 0 0/.25)}
+.rk,.fl{display:grid;color:#cbbfa8;font-size:11px;font-weight:500;text-align:center}
+.rk{grid-template-rows:repeat(var(--n),1fr);align-items:center}
+.fl{grid-column:2;grid-template-columns:repeat(var(--n),1fr);align-items:end}
+.board{position:relative;background:var(--sqD);display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));aspect-ratio:1;border-radius:6px;overflow:hidden;touch-action:manipulation}
+.cell{position:relative;border:0;padding:0;background:var(--sqL);display:grid;place-items:center;aspect-ratio:1}
+.cell.d{background:var(--sqD)}
+.cell.nx{background:color-mix(in srgb,var(--sqL) 70%,var(--acc))}
+.cell.d.nx{background:color-mix(in srgb,var(--sqD) 70%,var(--acc))}
+.cell.nx::before{content:"";position:absolute;width:46%;height:46%;border:2px solid var(--acc);transform:rotate(45deg);opacity:.9}
+.cell.last{box-shadow:inset 0 0 0 100px rgb(47 199 178/.22)}
+.cell.sel{box-shadow:inset 0 0 0 3px var(--ink)}
+.cell.chk{background:radial-gradient(circle,var(--hot) 0 38%,transparent 72%),var(--sqL)}
+.cell svg{position:relative;width:88%;height:88%;grid-area:1/1}
+.cell .seal{width:72%;height:72%}
+.pc.w{--tok:#f8f3e9;--gly:#1d1a16;--rimc:#1d1a16}
+.pc.b{--tok:#23252c;--gly:#f3ecdc;--rimc:#08090b}
+.cell .pc{filter:drop-shadow(0 2px 1.5px rgb(0 0 0/.35))}
+.cell.t::after{content:"";position:absolute;width:28%;height:28%;border-radius:50%;background:rgb(20 20 24/.45)}
+.cell.t.x::after{width:86%;height:86%;background:none;border:4px solid rgb(20 20 24/.5)}
+.cell.a::after{content:"";position:absolute;inset:12%;border-radius:50%;border:3px dashed var(--hot);background:rgb(255 107 82/.15)}
+.over{position:absolute;inset:0;border-radius:14px;display:none;place-items:center;background:rgb(10 10 12/.55);padding:16px}
+.over.on{display:grid}
+.over div{background:var(--panel);color:var(--ink);border-radius:14px;padding:20px;text-align:center;max-width:300px;direction:rtl}
+.over h2{font-size:32px;margin-bottom:8px}
+.over p{margin:0 0 14px;color:var(--mute)}
+</style>
+  <div class="frame" id="frame" style="--n:8">
+    <div class="rk" id="rk"></div>
+    <div class="board" id="board" role="grid" aria-label="الرقعة"></div>
+    <div class="fl" id="fl"></div>
+    <div class="over" id="over" hidden></div>
+  </div>
+
+  <div class="bar" id="barBot"></div>
+
+<style>
+.act{display:grid;gap:8px;padding:12px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.act .msg{font-weight:500}
+.act .msg.hot{color:var(--hot)}
+.act .sub{color:var(--mute);font-size:14px}
+.act .row{display:flex;gap:8px;flex-wrap:wrap}
+.abtn{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--hot);background:transparent;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.abtn.on{background:var(--hot);color:#fff}
+.abtn svg{width:16px;height:16px}
+.abtn:disabled{border-color:var(--line);color:var(--mute);cursor:default}
+</style>
+  <div class="act" id="act" aria-live="polite"></div>
+</section>
+
+<style>
+.side{display:grid;gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h2{font-size:22px;margin-bottom:10px}
+.log{display:grid;grid-template-columns:2.2em minmax(0,1fr) minmax(0,1fr);gap:2px 10px;max-height:240px;overflow:auto;font-size:14px;direction:ltr;font-variant-numeric:tabular-nums}
+.log span:nth-child(3n+1){color:var(--mute)}
+.log:empty::before{content:"لا حركات بعد";direction:rtl;color:var(--mute);grid-column:1/-1}
+.pcs{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.pcs li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
+.pcs svg{width:34px;height:34px}
+.pcs b{display:block}
+.pcs small{color:var(--mute);font-size:14px;display:block}
+details{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+.card ol,.card ul{padding-inline-start:20px;margin:8px 0}
+.card li{margin-bottom:6px}
+.card .sub{color:var(--mute);font-size:14px;margin:0 0 12px}
+.key{display:flex;gap:16px;font-size:14px;margin-bottom:12px;flex-wrap:wrap}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{width:14px;height:10px;border-radius:3px;display:inline-block}
+.k0{background:var(--mute)}.k1{background:color-mix(in srgb,var(--acc) 45%,var(--panel))}.k2{background:var(--acc)}
+.cmp{display:grid;gap:12px;margin-bottom:12px}
+.r b{display:block;font-size:14px;font-weight:500;margin-bottom:4px}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) 3.4em;align-items:center;gap:8px}
+.ln i{display:block;height:10px;border-radius:5px;min-width:3px}
+.ln span{direction:ltr;text-align:end;font-size:14px;font-variant-numeric:tabular-nums}
+</style>
+<aside class="side">
+  <div class="card">
+    <h2>سجل الحركات</h2>
+    <div class="log" id="log"></div>
+  </div>
+  <div class="card">
+    <h2>القطع وقدراتها</h2>
+    <p class="sub">الأشكال هي أشكال الشطرنج، وكل قطعة تشبه نظيرتها في الحركة أيضًا.</p>
+    <ul class="pcs" id="pcs"></ul>
+    <details>
+      <summary>الطاقة والفوز والتعادل</summary>
+      <ul>
+        <li>كل دور: +1 طاقة، و+1 إضافية إذا كانت لك قطعة على أي نقطة Nexus (الخانات ذات المعيّن الأخضر: <span class="ltr" id="ruleN"></span>). الحد الأقصى 3.</li>
+        <li id="ruleA"></li>
+        <li>الفوز بالحصار (Siege): قائد مهدَّد بلا أي إجراء قانوني يزيل التهديد.</li>
+        <li>التعادل: تكرار الوضعية 3 مرات، أو 100 نصف حركة بلا أسر ولا حركة حارس، أو الخنق.</li>
+      </ul>
+    </details>
+    <p class="sub" style="margin-top:12px"><a href="rules.html">اقرأ القواعد الرسمية كاملة</a></p>
+  </div>
+</aside>
+</main>
+
+<style>
+.dlg{position:fixed;inset:0;display:none;place-items:center;background:rgb(10 10 12/.6);padding:16px;z-index:9}
+.dlg.on{display:grid}
+.dlg>div{background:var(--panel);border-radius:16px;padding:20px;width:min(420px,100%);display:grid;gap:14px}
+.dlg h2{font-size:26px}
+.opts{display:grid;gap:8px}
+.opt{min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:transparent;text-align:start;padding:8px 14px}
+.opt.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.grid4 button{border:1.5px solid var(--line);border-radius:12px;background:transparent;padding:8px 4px;display:grid;justify-items:center;gap:4px;font-size:14px}
+.grid4 svg{width:48px;height:48px}
+.lbl{font-size:14px;color:var(--mute);margin-bottom:-6px}
+</style>
+<div class="dlg" id="dNew" role="dialog" aria-modal="true" aria-labelledby="hNew">
+  <div>
+    <h2 id="hNew">مباراة جديدة</h2>
+    <div class="lbl">نمط اللعب</div>
+    <div class="opts" id="oMode">
+      <button class="opt" data-v="ai-w">أنت الأبيض ضد الذكاء الاصطناعي</button>
+      <button class="opt" data-v="ai-b">أنت الأسود ضد الذكاء الاصطناعي</button>
+      <button class="opt" data-v="pvp">لاعبان على الجهاز نفسه</button>
+    </div>
+    <div class="lbl">مستوى الذكاء الاصطناعي</div>
+    <div class="grid4" id="oLvl" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+      <button data-v="easy">سهل</button><button data-v="medium">متوسط</button><button data-v="hard">صعب</button>
+    </div>
+    <div class="ctl"><button class="btn pri" id="bStart">ابدأ</button><button class="btn" id="bCancel">إلغاء</button></div>
+  </div>
+</div>
+<div class="dlg" id="dPro" role="dialog" aria-modal="true" aria-labelledby="hPro">
+  <div>
+    <h2 id="hPro">ترقية الحارس</h2>
+    <div class="grid4" id="oPro"></div>
+  </div>
+</div>
+
+<script id="core">
+/* NEXUS rules engine (versions 1.0, 1.1 on 9x9; 2.0 on 8x8).
+ * Board index = rank*N + file. White pieces > 0, black pieces < 0.
+ */
+var NX = (function () {
+  'use strict';
+  var G = 1, S = 2, O = 3, P = 4, T = 5, C = 6;
+  var WHITE = 0, BLACK = 1;
+  var MV = 0, CMD = 1, SEAL = 2, EXC = 3;
+  var FILES = 'ABCDEFGHI';
+  var LETTER = ['', 'G', 'S', 'O', 'P', 'T', 'C'];
+  var PROMOS = [T, P, O, S];
+
+  function sqName(s, N) { N = N || 9; return FILES[s % N] + ((s / N | 0) + 1); }
+  function sqOf(n, N) { N = N || 9; return (parseInt(n.slice(1), 10) - 1) * N + FILES.indexOf(n[0].toUpperCase()); }
+
+  function mk(type, from, to, promo) { return type | (from << 2) | (to << 9) | ((promo || 0) << 16); }
+  function mType(m) { return m & 3; }
+  function mFrom(m) { return (m >> 2) & 127; }
+  function mTo(m) { return (m >> 9) & 127; }
+  function mPromo(m) { return (m >> 16) & 7; }
+
+  // ---- geometry tables per board size
+  var DIRS = [[0, 1], [0, -1], [1, 0], [-1, 0], [1, 1], [1, -1], [-1, 1], [-1, -1]]; // [df, dr]
+  var GEOM = {};
+  function geom(N) {
+    if (GEOM[N]) return GEOM[N];
+    var KG = [], KN = [], RAY = [], kn = [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]];
+    for (var s = 0; s < N * N; s++) {
+      var f = s % N, r = s / N | 0, a = [], b = [], rays = [];
+      for (var d = 0; d < 8; d++) {
+        var nf = f + DIRS[d][0], nr = r + DIRS[d][1];
+        if (nf >= 0 && nf < N && nr >= 0 && nr < N) a.push(nr * N + nf);
+        var ray = [], ff = f, rr = r;
+        for (;;) { ff += DIRS[d][0]; rr += DIRS[d][1]; if (ff < 0 || ff >= N || rr < 0 || rr >= N) break; ray.push(rr * N + ff); }
+        rays.push(ray);
+        var kf = f + kn[d][0], kr = r + kn[d][1];
+        if (kf >= 0 && kf < N && kr >= 0 && kr < N) b.push(kr * N + kf);
+      }
+      KG.push(a); KN.push(b); RAY.push(rays);
+    }
+    return (GEOM[N] = { KG: KG, KN: KN, RAY: RAY });
+  }
+
+  // ---- zobrist (two 32-bit halves), sized for the largest board (81 squares)
+  var rs = 0x9E3779B9 | 0;
+  function rnd() { rs ^= rs << 13; rs ^= rs >>> 17; rs ^= rs << 5; return rs | 0; }
+  function tbl(n) { var a = new Int32Array(n); for (var i = 0; i < n; i++) a[i] = rnd(); return a; }
+  var ZP1 = tbl(12 * 81), ZP2 = tbl(12 * 81);
+  var ZE1 = tbl(8), ZE2 = tbl(8);           // [side*4 + energy]
+  var ZS1 = tbl(2 * 82), ZS2 = tbl(2 * 82); // [side*82 + seal+1]
+  var ZSIDE1 = rnd(), ZSIDE2 = rnd(), ZPH1 = rnd(), ZPH2 = rnd();
+  var ZC1 = tbl(16), ZC2 = tbl(16);       // castling rights mask
+  function pidx(v) { return v > 0 ? v - 1 : 5 - v; }
+
+  // Rule sets. layout: white's ranks from rank 1 upward (black mirrors on the same files).
+  //  extra : one optional ability BEFORE the normal move in the same turn (legality judged at end of turn)
+  //  double: a guardian on its starting rank may advance two empty squares
+  var RULES = {
+    v10: { key: 'v10', N: 9, layout: ['TPOSCSOPT', 'GGGGGGGGG', '..G.G.G..'], nexus: ['D4', 'F4', 'D6', 'F6'], extra: false, double: false },
+    v11: { key: 'v11', N: 9, layout: ['TPOSCSPOT', 'GGGGGGGGG', '..G.G.G..'], nexus: ['D4', 'F4', 'D6', 'F6'], extra: true, double: false },
+    v20: { key: 'v20', N: 8, layout: ['TPOSCOPT', 'GGGGGGGG'], nexus: ['D4', 'E4', 'D5', 'E5'], extra: true, double: true },
+    v20s: { key: 'v20s', N: 8, layout: ['TPOSCOPT', 'GGGGGGGG'], nexus: ['D4', 'E4', 'D5', 'E5'], extra: true, double: false },
+    //  queen : the Shifter slides any distance in 8 directions, like a chess queen
+    v21: { key: 'v21', N: 8, layout: ['TPOSCOPT', 'GGGGGGGG'], nexus: ['D4', 'E4', 'D5', 'E5'], extra: true, double: true, queen: true },
+    //  castle: chess castling (Commander + Titan); exg: EXCHANGE only with an adjacent Guardian
+    v22: { key: 'v22', N: 8, layout: ['TPOSCOPT', 'GGGGGGGG'], nexus: ['D4', 'E4', 'D5', 'E5'], extra: true, double: true, queen: true, castle: true, exg: true }
+  };
+
+  function Game(rules) {
+    if (!rules) rules = 'v10';
+    if (typeof rules === 'string') rules = RULES[rules];
+    this.rules = rules;
+    var N = this.N = rules.N; this.SQ = N * N;
+    var gm = geom(N); this.KG = gm.KG; this.KN = gm.KN; this.RAY = gm.RAY;
+    this.nexus = rules.nexus.map(function (n) { return sqOf(n, N); });
+    // castling: rights bits 1 W-short, 2 W-long, 4 B-short, 8 B-long; CRM[sq] = rights lost when sq is touched
+    this.kf = rules.layout[0].indexOf('C');
+    this.CRM = new Uint8Array(N * N);
+    if (rules.castle) {
+      var top = (N - 1) * N, kf = this.kf;
+      this.CRM[kf] = 3; this.CRM[0] = 2; this.CRM[N - 1] = 1;
+      this.CRM[top + kf] = 12; this.CRM[top] = 8; this.CRM[top + N - 1] = 4;
+    }
+    this.reset();
+  }
+
+  Game.prototype.sqName = function (s) { return sqName(s, this.N); };
+  Game.prototype.sqOf = function (n) { return sqOf(n, this.N); };
+
+  Game.prototype.reset = function () {
+    var N = this.N, b = this.b = new Int8Array(this.SQ), L = this.rules.layout;
+    for (var r = 0; r < L.length; r++) for (var f = 0; f < N; f++) {
+      var p = 'GSOPTC'.indexOf(L[r][f]) + 1;
+      if (p) { b[r * N + f] = p; b[(N - 1 - r) * N + f] = -p; }
+    }
+    this.phase = 0; this.side = WHITE; this.energy = [1, 1]; this.seal = [-1, -1];
+    this.castle = this.rules.castle ? 15 : 0;
+    this.hm = 0; this.ply = 0; this.stack = []; this.hist = []; this.nexusTurns = [0, 0];
+    this.findCommanders();
+    this.startTurn(); // white's first turn: energy 1 -> 2
+    this.rehash(); this.hist.push(this.key());
+  };
+
+  // Load a position: pieces {sq: letter} lowercase=white uppercase=black.
+  // Energy/seals are taken as already processed for the side to move.
+  Game.prototype.load = function (o) {
+    var N = this.N, b = this.b = new Int8Array(this.SQ);
+    for (var k in o.pieces) {
+      var ch = o.pieces[k]; if (!ch) continue;
+      var p = 'GSOPTC'.indexOf(ch.toUpperCase()) + 1;
+      if (p < 1) throw new Error('bad piece ' + ch);
+      b[sqOf(k, N)] = ch === ch.toLowerCase() ? p : -p;
+    }
+    this.side = o.side || WHITE;
+    this.energy = (o.energy || [2, 2]).slice();
+    this.seal = (o.seal || [null, null]).map(function (x) { return x ? sqOf(x, N) : -1; });
+    this.hm = o.hm || 0; this.ply = 0; this.stack = []; this.hist = []; this.nexusTurns = [0, 0];
+    this.phase = o.phase || 0; this.castle = this.rules.castle ? (o.castle || 0) : 0;
+    this.findCommanders(); this.rehash(); this.hist.push(this.key());
+  };
+
+  Game.prototype.findCommanders = function () {
+    this.cmdr = [-1, -1];
+    for (var s = 0; s < this.SQ; s++) { if (this.b[s] === C) this.cmdr[0] = s; if (this.b[s] === -C) this.cmdr[1] = s; }
+  };
+
+  Game.prototype.hasNexus = function (side) {
+    var sg = side === WHITE ? 1 : -1, nx = this.nexus;
+    for (var i = 0; i < nx.length; i++) if (this.b[nx[i]] * sg > 0) return true;
+    return false;
+  };
+
+  // Start-of-turn bookkeeping for side to move: own seal expires, then energy (+1, +1 more with a Nexus point), cap 3.
+  Game.prototype.startTurn = function () {
+    var n = this.side, nx = this.hasNexus(n);
+    this.seal[n] = -1;
+    this.energy[n] = Math.min(3, this.energy[n] + 1 + (nx ? 1 : 0));
+    return nx;
+  };
+
+  Game.prototype.rehash = function () {
+    var h1 = 0, h2 = 0;
+    for (var s = 0; s < this.SQ; s++) { var v = this.b[s]; if (v) { var i = pidx(v) * 81 + s; h1 ^= ZP1[i]; h2 ^= ZP2[i]; } }
+    this.h1 = h1; this.h2 = h2; this.xorState();
+  };
+  Game.prototype.xorState = function () {
+    if (this.side) { this.h1 ^= ZSIDE1; this.h2 ^= ZSIDE2; }
+    if (this.phase) { this.h1 ^= ZPH1; this.h2 ^= ZPH2; }
+    this.h1 ^= ZE1[this.energy[0]] ^ ZE1[4 + this.energy[1]];
+    this.h2 ^= ZE2[this.energy[0]] ^ ZE2[4 + this.energy[1]];
+    this.h1 ^= ZS1[this.seal[0] + 1] ^ ZS1[82 + this.seal[1] + 1];
+    this.h2 ^= ZS2[this.seal[0] + 1] ^ ZS2[82 + this.seal[1] + 1];
+    this.h1 ^= ZC1[this.castle]; this.h2 ^= ZC2[this.castle];
+  };
+  Game.prototype.tog = function (s, v) { var i = pidx(v) * 81 + s; this.h1 ^= ZP1[i]; this.h2 ^= ZP2[i]; };
+  Game.prototype.key = function () { return (this.h2 & 0x1fffff) * 4294967296 + (this.h1 >>> 0); };
+
+  // Is square sq attacked by side `by`? Seals owned by the defender block by's line attacks and entry.
+  Game.prototype.isAttacked = function (sq, by) {
+    var b = this.b, N = this.N, blk = this.seal[1 - by], sg = by === WHITE ? 1 : -1, i, t, v, d, ray;
+    if (sq === blk) return false;
+    var r = sq / N | 0, f = sq % N, gr = by === WHITE ? r - 1 : r + 1;
+    if (gr >= 0 && gr < N) {
+      if (f > 0 && b[gr * N + f - 1] === sg * G) return true;
+      if (f < N - 1 && b[gr * N + f + 1] === sg * G) return true;
+    }
+    var kn = this.KN[sq];
+    for (i = 0; i < kn.length; i++) if (b[kn[i]] === sg * P) return true;
+    var kg = this.KG[sq];
+    for (i = 0; i < kg.length; i++) { v = b[kg[i]]; if (v === sg * C || v === sg * S) return true; }
+    var rays = this.RAY[sq], qn = this.rules.queen, sh = sg * S;
+    for (d = 0; d < 8; d++) {
+      ray = rays[d];
+      if (!qn && ray.length > 1 && b[ray[0]] === 0 && ray[0] !== blk && b[ray[1]] === sh) return true;
+      var slider = d < 4 ? sg * T : sg * O;
+      for (i = 0; i < ray.length; i++) {
+        t = ray[i]; if (t === blk) break;
+        v = b[t]; if (v !== 0) { if (v === slider || (qn && v === sh)) return true; break; }
+      }
+    }
+    return false;
+  };
+
+  Game.prototype.inCheck = function (side) {
+    if (side === undefined) side = this.side;
+    return this.isAttacked(this.cmdr[side], 1 - side);
+  };
+
+  // Pseudo-legal action generation. tactical=true -> captures and promotions only. noAbil -> no special abilities.
+  Game.prototype.gen = function (out, tactical, noAbil) {
+    var b = this.b, N = this.N, SQ = this.SQ, s = this.side, blk = this.seal[1 - s], sg = s === WHITE ? 1 : -1;
+    var last = s === WHITE ? N - 1 : 0, start = s === WHITE ? 1 : N - 2, dbl = this.rules.double, srange = this.rules.queen ? N : 2;
+    var KG = this.KG, KN = this.KN, RAY = this.RAY, i, j, t, v, d, ray, q, sq;
+    function push(type, from, to, promoting) {
+      if (promoting) for (var k = 0; k < 4; k++) out.push(mk(type, from, to, PROMOS[k]));
+      else out.push(mk(type, from, to, 0));
+    }
+    for (sq = 0; sq < SQ; sq++) {
+      var pv = b[sq] * sg; if (pv <= 0) continue;
+      var r = sq / N | 0, f = sq % N;
+      switch (pv) {
+        case G: {
+          var nr = r + sg; if (nr < 0 || nr >= N) break;
+          var prom = nr === last, fw = nr * N + f;
+          if (b[fw] === 0 && fw !== blk) {
+            if (!tactical || prom) push(MV, sq, fw, prom);
+            if (dbl && !tactical && r === start) { var f2 = fw + sg * N; if (b[f2] === 0 && f2 !== blk) out.push(mk(MV, sq, f2, 0)); }
+          }
+          for (j = -1; j <= 1; j += 2) {
+            if (f + j < 0 || f + j >= N) continue;
+            t = fw + j; v = b[t] * sg;
+            if (v < 0 && v !== -C) push(MV, sq, t, prom);
+          }
+          break;
+        }
+        case S:
+          for (d = 0; d < 8; d++) {
+            ray = RAY[sq][d];
+            for (i = 0; i < srange && i < ray.length; i++) {
+              t = ray[i]; if (t === blk) break; v = b[t] * sg;
+              if (v === 0) { if (!tactical) out.push(mk(MV, sq, t, 0)); continue; }
+              if (v < 0 && v !== -C) out.push(mk(MV, sq, t, 0));
+              break;
+            }
+          }
+          break;
+        case O: case T:
+          for (d = pv === T ? 0 : 4, q = d + 4; d < q; d++) {
+            ray = RAY[sq][d];
+            for (i = 0; i < ray.length; i++) {
+              t = ray[i]; if (t === blk) break; v = b[t] * sg;
+              if (v === 0) { if (!tactical) out.push(mk(MV, sq, t, 0)); continue; }
+              if (v < 0 && v !== -C) out.push(mk(MV, sq, t, 0));
+              break;
+            }
+          }
+          break;
+        case P: case C: {
+          var tg = pv === P ? KN[sq] : KG[sq];
+          for (i = 0; i < tg.length; i++) {
+            t = tg[i]; if (t === blk) continue; v = b[t] * sg;
+            if (v === 0) { if (!tactical) out.push(mk(MV, sq, t, 0)); }
+            else if (v < 0 && v !== -C) out.push(mk(MV, sq, t, 0));
+          }
+          break;
+        }
+      }
+    }
+    // Castling, as in chess: Commander and Titan unmoved, squares between empty (and not under an enemy seal),
+    // Commander not threatened and not crossing or landing on a threatened square.
+    if (this.castle && !tactical) {
+      var base = s === WHITE ? 0 : (N - 1) * N, kf = this.kf, ks = base + kf, opp = 1 - s;
+      if (b[ks] === sg * C && this.castle & (s ? 12 : 3) && !this.isAttacked(ks, opp)) {
+        if (this.castle & (s ? 4 : 1) && b[base + N - 1] === sg * T && this.pathClear(base + kf + 1, base + N - 2, blk) &&
+            !this.isAttacked(ks + 1, opp) && !this.isAttacked(ks + 2, opp)) out.push(mk(MV, ks, ks + 2, 0));
+        if (this.castle & (s ? 8 : 2) && b[base] === sg * T && this.pathClear(base + 1, base + kf - 1, blk) &&
+            !this.isAttacked(ks - 1, opp) && !this.isAttacked(ks - 2, opp)) out.push(mk(MV, ks, ks - 2, 0));
+      }
+    }
+    if (tactical || noAbil || this.energy[s] < 2 || this.phase === 1) return out;
+    // COMMAND: adjacent friendly guardian steps one square forward to an empty square (no capture)
+    var c = this.cmdr[s], kg = KG[c];
+    for (i = 0; i < kg.length; i++) {
+      t = kg[i]; if (b[t] !== sg * G) continue;
+      var gr2 = (t / N | 0) + sg; if (gr2 < 0 || gr2 >= N) continue;
+      var fw2 = gr2 * N + t % N;
+      if (b[fw2] === 0 && fw2 !== blk) push(CMD, t, fw2, gr2 === last);
+    }
+    for (sq = 0; sq < SQ; sq++) {
+      if (b[sq] === sg * O) { // SEAL: empty square on a clear diagonal, distance 1..3
+        for (d = 4; d < 8; d++) {
+          ray = RAY[sq][d];
+          for (i = 0; i < 3 && i < ray.length; i++) {
+            t = ray[i]; if (t === blk || b[t] !== 0) break;
+            out.push(mk(SEAL, sq, t, 0));
+          }
+        }
+      } else if (b[sq] === sg * S) { // EXCHANGE: swap with adjacent friendly non-commander
+        kg = KG[sq];
+        for (i = 0; i < kg.length; i++) {
+          t = kg[i]; v = b[t] * sg;
+          if (v <= 0 || v === C || (this.rules.exg && v !== G)) continue;
+          push(EXC, sq, t, v === G && (sq / N | 0) === last);
+        }
+      }
+    }
+    return out;
+  };
+
+  Game.prototype.pathClear = function (a, z, blk) {
+    for (var i = a; i <= z; i++) if (this.b[i] !== 0 || i === blk) return false;
+    return true;
+  };
+  // Is this commander move a castling move? (rules.castle only)
+  Game.prototype.isCastle = function (from, to, pc) {
+    return this.castle !== undefined && this.rules.castle && (pc === C || pc === -C) && (to - from === 2 || from - to === 2);
+  };
+
+  Game.prototype.make = function (m) {
+    var b = this.b, s = this.side, sg = s === WHITE ? 1 : -1;
+    var type = m & 3, from = (m >> 2) & 127, to = (m >> 9) & 127, promo = (m >> 16) & 7;
+    var u = { m: m, cap: 0, e0: this.energy[0], e1: this.energy[1], s0: this.seal[0], s1: this.seal[1],
+      hm: this.hm, h1: this.h1, h2: this.h2, c0: this.cmdr[0], c1: this.cmdr[1], nx: 0, ph: this.phase, cr: this.castle };
+    this.xorState();
+    var reset = false, pc, np;
+    if (type === MV || type === CMD) {
+      pc = b[from]; var cap = b[to];
+      if (cap) { this.tog(to, cap); reset = true; u.cap = cap; }
+      this.tog(from, pc); b[from] = 0;
+      np = promo ? sg * promo : pc; b[to] = np; this.tog(to, np);
+      if (pc * sg === G) reset = true;
+      if (pc * sg === C) {
+        this.cmdr[s] = to;
+        if (this.isCastle(from, to, pc)) { // move the Titan across the Commander
+          var rf = to > from ? from + (this.N - 1 - this.kf) : from - this.kf, rt = to > from ? to - 1 : to + 1, rk = b[rf];
+          this.tog(rf, rk); b[rf] = 0; b[rt] = rk; this.tog(rt, rk); u.castle = 1;
+        }
+      }
+      if (type === CMD) this.energy[s] -= 2;
+    } else if (type === SEAL) {
+      this.seal[s] = to; this.energy[s] -= 2;
+    } else { // EXC
+      var a = b[from], o = b[to];
+      this.tog(from, a); this.tog(to, o);
+      np = promo ? sg * promo : o;
+      b[from] = np; b[to] = a; this.tog(from, np); this.tog(to, a);
+      this.energy[s] -= 2;
+      if (promo) reset = true;
+    }
+    if (this.castle && type !== SEAL) this.castle &= ~(this.CRM[from] | this.CRM[to]);
+    if (this.rules.extra && type !== MV) { // ability done, same side must now make its normal move
+      if (reset) this.hm = -1; // the move that completes this turn brings it back to 0
+      this.phase = 1;
+      this.xorState();
+      this.stack.push(u); this.hist.push(this.key());
+      return u;
+    }
+    this.phase = 0;
+    this.hm = reset ? 0 : this.hm + 1;
+    this.side = 1 - s; this.ply++;
+    u.nx = this.startTurn() ? 1 : 0;
+    if (u.nx) this.nexusTurns[this.side]++;
+    this.xorState();
+    this.stack.push(u); this.hist.push(this.key());
+    return u;
+  };
+
+  Game.prototype.unmake = function () {
+    var u = this.stack.pop(); this.hist.pop();
+    var b = this.b, m = u.m;
+    if (!(this.rules.extra && (m & 3) !== MV)) {
+      this.side = 1 - this.side; this.ply--;
+      if (u.nx) this.nexusTurns[1 - this.side]--;
+    }
+    this.phase = u.ph;
+    var s = this.side, sg = s === WHITE ? 1 : -1;
+    var type = m & 3, from = (m >> 2) & 127, to = (m >> 9) & 127, promo = (m >> 16) & 7;
+    if (type === MV || type === CMD) {
+      if (u.castle) {
+        var rf = to > from ? from + (this.N - 1 - this.kf) : from - this.kf, rt = to > from ? to - 1 : to + 1;
+        b[rf] = b[rt]; b[rt] = 0;
+      }
+      b[from] = promo ? sg * G : b[to]; b[to] = u.cap;
+    }
+    else if (type === EXC) { var a = b[to]; b[to] = promo ? sg * G : b[from]; b[from] = a; }
+    this.energy[0] = u.e0; this.energy[1] = u.e1; this.seal[0] = u.s0; this.seal[1] = u.s1;
+    this.hm = u.hm; this.h1 = u.h1; this.h2 = u.h2; this.cmdr[0] = u.c0; this.cmdr[1] = u.c1; this.castle = u.cr;
+  };
+
+  Game.prototype.isLegal = function (m) {
+    var s = this.side; this.make(m);
+    var ok = this.phase === 1 && (m & 3) !== MV ? this.hasLegalMove() : !this.isAttacked(this.cmdr[s], 1 - s);
+    this.unmake(); return ok;
+  };
+
+  // Mid-turn: does at least one normal move finish the turn with the commander safe?
+  Game.prototype.hasLegalMove = function () {
+    var ps = this.gen([], false, true), s = this.side;
+    for (var i = 0; i < ps.length; i++) {
+      this.make(ps[i]); var ok = !this.isAttacked(this.cmdr[s], 1 - s); this.unmake();
+      if (ok) return true;
+    }
+    return false;
+  };
+
+  Game.prototype.legalMoves = function () {
+    var ps = this.gen([], false), out = [];
+    for (var i = 0; i < ps.length; i++) if (this.isLegal(ps[i])) out.push(ps[i]);
+    return out;
+  };
+
+  Game.prototype.repCount = function () {
+    var k = this.hist[this.hist.length - 1], n = 0;
+    for (var i = this.hist.length - 1; i >= 0; i--) if (this.hist[i] === k) n++;
+    return n;
+  };
+
+  // {over, winner (0/1/-1), reason: 'siege'|'stalemate'|'fifty'|'repetition', moves}
+  Game.prototype.status = function () {
+    var moves = this.legalMoves();
+    if (!moves.length) {
+      if (this.inCheck()) return { over: true, winner: 1 - this.side, reason: 'siege', moves: moves };
+      return { over: true, winner: -1, reason: 'stalemate', moves: moves };
+    }
+    if (this.phase === 0 && this.hm >= 100) return { over: true, winner: -1, reason: 'fifty', moves: moves };
+    if (this.phase === 0 && this.repCount() >= 3) return { over: true, winner: -1, reason: 'repetition', moves: moves };
+    return { over: false, winner: -1, reason: '', moves: moves, check: this.inCheck() };
+  };
+
+  // Notation per section 13. Call BEFORE making the move.
+  Game.prototype.notation = function (m) {
+    var b = this.b, type = mType(m), from = mFrom(m), to = mTo(m), pr = mPromo(m), str, n = this.N;
+    if (type === MV && this.isCastle(from, to, b[from])) str = to > from ? 'O-O' : 'O-O-O';
+    else if (type === MV) {
+      str = LETTER[Math.abs(b[from])] + ':' + sqName(from, n) + (b[to] ? 'x' : '-') + sqName(to, n) + (pr ? '=' + LETTER[pr] : '');
+    } else if (type === CMD) str = 'CM:' + sqName(from, n) + '-' + sqName(to, n) + (pr ? '=' + LETTER[pr] : '');
+    else if (type === SEAL) str = 'SE:' + sqName(from, n) + '>' + sqName(to, n);
+    else str = 'EX:' + sqName(from, n) + '/' + sqName(to, n) + (pr ? '=' + LETTER[pr] : '');
+    if (this.rules.extra && type !== MV) return str; // check marks come with the move that ends the turn
+    this.make(m);
+    var st = this.legalMoves().length, chk = this.inCheck();
+    this.unmake();
+    if (chk) str += st ? '+' : '#';
+    return str;
+  };
+
+  var g9 = geom(9);
+  return {
+    Game: Game, RULES: RULES, geom: geom, G: G, S: S, O: O, P: P, T: T, C: C, WHITE: WHITE, BLACK: BLACK,
+    MV: MV, CMD: CMD, SEAL: SEAL, EXC: EXC, LETTER: LETTER, PROMOS: PROMOS,
+    NEXUS: RULES.v10.nexus.map(function (n) { return sqOf(n, 9); }), KG: g9.KG, KN: g9.KN, RAY: g9.RAY,
+    mk: mk, mType: mType, mFrom: mFrom, mTo: mTo, mPromo: mPromo, sqName: sqName, sqOf: sqOf
+  };
+})();
+if (typeof module !== 'undefined') module.exports = NX;
+
+/* NEXUS AI: iterative-deepening alpha-beta, TT, quiescence, check extension. */
+var NXAI = (function (NX) {
+  'use strict';
+  var G = NX.G, S = NX.S, O = NX.O, P = NX.P, T = NX.T, C = NX.C;
+  // Piece values are design assumptions, not measured: G 100, S 420, O 310, P 300, T 500.
+  var VAL = [0, 100, 420, 310, 300, 500, 0];
+  var ADVN = { 9: [0, 0, 0, 5, 12, 22, 36, 60, 0], 8: [0, 0, 5, 12, 22, 36, 60, 0] };
+  var MATE = 30000, INF = 32000, ILLEGAL = -32500;
+  var CENN = {};
+  function cen(N) { // centrality 0..3/4
+    if (CENN[N]) return CENN[N];
+    var a = new Int8Array(N * N), m = (N - 1) / 2;
+    for (var s0 = 0; s0 < N * N; s0++) a[s0] = Math.floor(m + 0.5 - Math.max(Math.abs((s0 / N | 0) - m), Math.abs(s0 % N - m)));
+    return (CENN[N] = a);
+  }
+
+  function evaluate(g) {
+    var b = g.b, N = g.N, RAY = g.RAY, KG = g.KG, NEXUS = g.nexus, CEN = cen(N), ADV = ADVN[N];
+    var sc = 0, mat = 0, i, d, t, ray, qn = g.rules.queen, sv = qn ? 880 : 420, sr = qn ? N : 2;
+    for (var sq = 0; sq < g.SQ; sq++) {
+      var v = b[sq]; if (!v) continue;
+      var sg = v > 0 ? 1 : -1, p = v * sg, r = sq / N | 0, rr = sg > 0 ? r : N - 1 - r, c = CEN[sq], x = 0;
+      switch (p) {
+        case G: x = 100 + ADV[rr] + c * 2; break;
+        case S:
+          x = sv + c * 4; mat += sv;
+          for (d = 0; d < 8; d++) { ray = RAY[sq][d]; for (i = 0; i < sr && i < ray.length; i++) { if (b[ray[i]]) break; x += 2; } }
+          break;
+        case O: case T:
+          x = VAL[p] + (p === O ? c * 4 : 0); mat += VAL[p];
+          for (d = p === T ? 0 : 4; d < (p === T ? 4 : 8); d++) { ray = RAY[sq][d]; for (i = 0; i < ray.length; i++) { t = b[ray[i]]; x += 3; if (t) break; } }
+          break;
+        case P: x = 300 + c * 8 - (rr === 0 ? 12 : 0); mat += 300; break;
+        case C: break;
+      }
+      sc += sg * x;
+    }
+    var nw = 0, nb = 0;
+    for (i = 0; i < NEXUS.length; i++) { t = b[NEXUS[i]]; if (t > 0) { sc += 18; nw = 1; } else if (t < 0) { sc -= 18; nb = 1; } }
+    sc += g.rules.extra ? (nw - nb) * 30 + (g.energy[0] - g.energy[1]) * 18 : (nw - nb) * 14 + (g.energy[0] - g.energy[1]) * 8;
+    var endg = mat < (N === 8 ? 1300 : 1500);
+    for (var side = 0; side < 2; side++) {
+      var cs = g.cmdr[side], sg2 = side ? -1 : 1, kr = cs / N | 0, krr = side ? N - 1 - kr : kr, k = 0;
+      if (endg) k = CEN[cs] * 10;
+      else {
+        var sh = 0, adj = KG[cs];
+        for (i = 0; i < adj.length; i++) if (b[adj[i]] * sg2 > 0) sh++;
+        k = Math.min(sh, 4) * 7 - krr * 12 - CEN[cs] * 4;
+      }
+      sc += sg2 * k;
+    }
+    return (g.side === 0 ? sc : -sc) + 10;
+  }
+
+  function Searcher(bits) {
+    bits = bits || 19;
+    this.size = 1 << bits; this.mask = this.size - 1;
+    this.tk = new Int32Array(this.size); this.tm = new Int32Array(this.size);
+    this.ts = new Int32Array(this.size); this.td = new Int8Array(this.size); this.tf = new Int8Array(this.size);
+    this.hist = new Int32Array(81 * 81); this.killers = new Int32Array(256);
+  }
+
+  Searcher.prototype.order = function (moves, ttm, ply) {
+    var b = this.g.b, sc = new Array(moves.length);
+    for (var i = 0; i < moves.length; i++) {
+      var m = moves[i], ty = m & 3, fr = (m >> 2) & 127, to = (m >> 9) & 127, pr = (m >> 16) & 7, x;
+      if (m === ttm) x = 1e7;
+      else if (ty === 0 && b[to]) x = 1e6 + this.val[Math.abs(b[to])] * 10 - this.val[Math.abs(b[fr])] / 10;
+      else if (pr) x = 9e5 + this.val[pr];
+      else if (m === this.killers[ply * 2] || m === this.killers[ply * 2 + 1]) x = 8e5;
+      else if (ty === 0) x = this.hist[fr * 81 + to];
+      else x = -1000 + this.hist[fr * 81 + to];
+      sc[i] = x;
+    }
+    return sc;
+  };
+
+  Searcher.prototype.isRep = function () {
+    var g = this.g, h = g.hist, n = h.length - 1, k = h[n], lo = Math.max(0, n - 2 * g.hm - 2);
+    for (var i = n - 1; i >= lo; i--) if (h[i] === k) return true;
+    return false;
+  };
+
+  Searcher.prototype.tick = function () {
+    if ((++this.nodes & 2047) === 0 && Date.now() > this.deadline) this.stop = true;
+  };
+
+  Searcher.prototype.qs = function (alpha, beta, ply, qd) {
+    this.tick(); if (this.stop) return 0;
+    var g = this.g, inC = g.inCheck(), stand = 0;
+    if (!inC) {
+      stand = evaluate(g);
+      if (stand >= beta) return stand;
+      if (stand > alpha) alpha = stand;
+      if (qd > 7) return stand;
+    } else if (qd > 7) return evaluate(g);
+    var moves = g.gen([], !inC, true), sc = this.order(moves, 0, Math.min(ply, 127)), legal = 0;
+    for (var i = 0; i < moves.length; i++) {
+      var bi = i; for (var j = i + 1; j < moves.length; j++) if (sc[j] > sc[bi]) bi = j;
+      var m = moves[bi]; moves[bi] = moves[i]; moves[i] = m; var tmp = sc[bi]; sc[bi] = sc[i]; sc[i] = tmp;
+      g.make(m);
+      if (g.isAttacked(g.cmdr[1 - g.side], g.side)) { g.unmake(); continue; }
+      legal++;
+      var v = -this.qs(-beta, -alpha, ply + 1, qd + 1);
+      g.unmake();
+      if (this.stop) return 0;
+      if (v >= beta) return v;
+      if (v > alpha) alpha = v;
+    }
+    if (inC && !legal) return -MATE + ply;
+    return alpha;
+  };
+
+  Searcher.prototype.search = function (depth, alpha, beta, ply) {
+    this.tick(); if (this.stop) return 0;
+    var g = this.g;
+    var mid = g.phase === 1;
+    if (ply > 0 && !mid && (g.hm >= 100 || this.isRep())) return 0;
+    var inC = g.inCheck();
+    if (inC && ply < 60 && !mid) depth++;
+    if (depth <= 0) return this.qs(alpha, beta, ply, 0);
+    var idx = g.h1 & this.mask, ttm = 0, oa = alpha;
+    if (this.tk[idx] === g.h2) {
+      ttm = this.tm[idx];
+      if (ply > 0 && this.td[idx] >= depth) {
+        var ts = this.ts[idx], f = this.tf[idx];
+        if (ts > MATE - 500) ts -= ply; else if (ts < -MATE + 500) ts += ply;
+        if (f === 0) return ts;
+        if (f === 1 && ts >= beta) return ts;
+        if (f === 2 && ts <= alpha) return ts;
+      }
+    }
+    var moves = g.gen([], false), sc = this.order(moves, ttm, Math.min(ply, 127));
+    var best = -INF, bm = 0, legal = 0;
+    for (var i = 0; i < moves.length; i++) {
+      var bi = i; for (var j = i + 1; j < moves.length; j++) if (sc[j] > sc[bi]) bi = j;
+      var m = moves[bi]; moves[bi] = moves[i]; moves[i] = m; var tmp = sc[bi]; sc[bi] = sc[i]; sc[i] = tmp;
+      var ab = g.rules.extra && (m & 3) !== 0, v;
+      g.make(m);
+      if (ab) { // v1.1: ability is half a turn; same side keeps searching at the same depth
+        v = this.search(depth, alpha, beta, ply + 1);
+        g.unmake();
+        if (this.stop) return 0;
+        if (v === ILLEGAL) continue;
+        legal++;
+      } else {
+      if (g.isAttacked(g.cmdr[1 - g.side], g.side)) { g.unmake(); continue; }
+      legal++;
+      if (legal === 1) v = -this.search(depth - 1, -beta, -alpha, ply + 1);
+      else {
+        v = -this.search(depth - 1, -alpha - 1, -alpha, ply + 1);
+        if (v > alpha && v < beta && !this.stop) v = -this.search(depth - 1, -beta, -alpha, ply + 1);
+      }
+      g.unmake();
+      if (this.stop) return 0;
+      }
+      if (ply === 0 && this.noise) v += this.noise[m] || 0;
+      if (v > best) {
+        best = v; bm = m;
+        if (ply === 0) this.rootBest = m;
+        if (v > alpha) {
+          alpha = v;
+          if (alpha >= beta) {
+            if ((m & 3) === 0 && !g.b[(m >> 9) & 127]) {
+              var kp = Math.min(ply, 127) * 2;
+              if (this.killers[kp] !== m) { this.killers[kp + 1] = this.killers[kp]; this.killers[kp] = m; }
+              this.hist[((m >> 2) & 127) * 81 + ((m >> 9) & 127)] += depth * depth;
+            }
+            break;
+          }
+        }
+      }
+    }
+    if (!legal) return mid ? ILLEGAL : inC ? -MATE + ply : 0;
+    var st = best; if (st > MATE - 500) st += ply; else if (st < -MATE + 500) st -= ply;
+    this.tk[idx] = g.h2; this.tm[idx] = bm; this.ts[idx] = st; this.td[idx] = depth;
+    this.tf[idx] = best <= oa ? 2 : best >= beta ? 1 : 0;
+    return best;
+  };
+
+  // opts: {maxDepth, timeMs, noise (centipawns, random per root move), rand: fn()->[0,1)}
+  Searcher.prototype.think = function (g, opts) {
+    opts = opts || {};
+    var rand = opts.rand || Math.random;
+    this.g = g; this.nodes = 0; this.stop = false;
+    this.val = g.rules.queen ? [0, 100, 880, 310, 300, 500, 0] : VAL;
+    this.deadline = Date.now() + (opts.timeMs || 1000);
+    this.hist.fill(0); this.killers.fill(0);
+    var legal = g.legalMoves();
+    if (!legal.length) return null;
+    this.noise = null;
+    if (opts.noise) { this.noise = {}; for (var i = 0; i < legal.length; i++) this.noise[legal[i]] = Math.round((rand() * 2 - 1) * opts.noise); }
+    if (legal.length === 1) return { move: legal[0], score: 0, depth: 0, nodes: 0 };
+    var best = legal[0], score = 0, depth = 0, maxD = opts.maxDepth || 30;
+    for (var d = 1; d <= maxD; d++) {
+      this.rootBest = 0;
+      var v = this.search(d, -INF, INF, 0);
+      if (this.stop) break;
+      best = this.rootBest || best; score = v; depth = d;
+      if (Math.abs(v) > MATE - 500) break;
+    }
+    return { move: best, score: score, depth: depth, nodes: this.nodes };
+  };
+
+  var LEVELS = {
+    easy: { maxDepth: 1, timeMs: 300, noise: 90 },
+    medium: { maxDepth: 3, timeMs: 700, noise: 12 },
+    hard: { maxDepth: 30, timeMs: 1800, noise: 0 }
+  };
+
+  return { Searcher: Searcher, evaluate: evaluate, LEVELS: LEVELS, MATE: MATE, VAL: VAL };
+})(typeof NX !== 'undefined' ? NX : require('./engine.js'));
+if (typeof module !== 'undefined') module.exports = NXAI;
+
+</script>
+<script>
+{
+const $ = s => document.getElementById(s);
+const OFFICIAL = true, KEY = OFFICIAL ? 'khariq-v1' : 'nexus-v1';
+const NAME = ['', 'حارس', 'متحوّل', 'عرّاف', 'شبح', 'عملاق', 'قائد'];
+const SIDE = ['الأبيض', 'الأسود'];
+const ABIL = { 6: ['cmd', 'أمر', NX.CMD], 3: ['seal', 'ختم', NX.SEAL], 2: ['exc', 'تبديل', NX.EXC] };
+const LVL = { easy: 'سهل', medium: 'متوسط', hard: 'صعب' };
+const REASON = { siege: 'حصار', stalemate: 'تعادل بالخنق', fifty: 'تعادل: 100 نصف حركة بلا أسر أو حركة حارس', repetition: 'تعادل: تكرار الوضعية 3 مرات' };
+const PIECES = [
+  [6, 'القائد', 'خانة في أي اتجاه، لا يدخل خانة مهدَّدة ولا يُؤسر.', 'أمر: حارس مجاور يتقدّم خانة إلى خانة فارغة، دون أسر.'],
+  [5, 'العملاق', 'أفقيًا أو عموديًا لأي مسافة، دون قفز.', ''],
+  [4, 'الشبح', 'قفزة على شكل L كحصان الشطرنج، ويقفز فوق القطع.', ''],
+  [3, 'العرّاف', 'قطريًا لأي مسافة، دون قفز.', 'ختم: يغلق خانة فارغة على قطره حتى 3 خانات أمام الخصم لدور واحد.'],
+  [2, 'المتحوّل', 'حتى خانتين في أي اتجاه، دون قفز.', 'تبديل: يبادل موقعه مع قطعة صديقة مجاورة (عدا القائد).'],
+  [1, 'الحارس', 'خانة للأمام إلى فارغة، ويأسر قطريًا للأمام. يترقّى في الصف الأخير.', '']
+];
+
+const pcSvg = v => `<svg viewBox="0 0 100 100" class="pc ${v > 0 ? 'w' : 'b'}"><use href="#p${Math.abs(v)}"/></svg>`;
+
+let rules = 'v22', g = new NX.Game(rules), log = [], mode = 'ai-w', level = 'medium', flipped = false;
+let st = null, sel = -1, abil = null, thinking = false, token = 0, pendingPromo = null;
+let worker = null, syncAI = null;
+
+const human = s => mode === 'pvp' || (mode === 'ai-w' && s === 0) || (mode === 'ai-b' && s === 1);
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify({ rules, mode, level, flipped, moves: g.stack.map(u => u.m) })); } catch (e) {}
+}
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (!d) return;
+    mode = d.mode || mode; level = d.level || level; flipped = !!d.flipped;
+    rules = d.rules || 'v10'; if (OFFICIAL && rules !== 'v22') rules = 'v22';
+    g = new NX.Game(rules);
+    for (const m of d.moves || []) {
+      if (!g.legalMoves().includes(m)) break;
+      record(m); g.make(m);
+    }
+  } catch (e) { rules = 'v22'; g = new NX.Game(rules); log = []; }
+}
+
+function targets() {
+  const t = new Map();
+  if (sel < 0 || !st || st.over) return t;
+  for (const m of st.moves) {
+    const ty = NX.mType(m), fr = NX.mFrom(m), to = NX.mTo(m);
+    let hit = false;
+    if (!abil) hit = ty === NX.MV && fr === sel;
+    else if (abil === 'cmd') hit = ty === NX.CMD;
+    else if (abil === 'seal') hit = ty === NX.SEAL && fr === sel;
+    else if (abil === 'exc') hit = ty === NX.EXC && fr === sel;
+    if (hit) { if (!t.has(to)) t.set(to, []); t.get(to).push(m); }
+  }
+  return t;
+}
+
+function renderBoard() {
+  const t = targets(), top = g.stack[g.stack.length - 1];
+  const lf = top ? NX.mFrom(top.m) : -1, lt = top ? NX.mTo(top.m) : -1;
+  const chk = st && (st.check || st.reason === 'siege') ? g.cmdr[g.side] : -1;
+  let h = '';
+  const N = g.N;
+  $('frame').style.setProperty('--n', N);
+  for (let row = 0; row < N; row++) for (let col = 0; col < N; col++) {
+    const r = flipped ? row : N - 1 - row, f = flipped ? N - 1 - col : col, sq = r * N + f, v = g.b[sq];
+    const cls = ['cell'];
+    if ((r + f) % 2 === 0) cls.push('d');
+    if (g.nexus.includes(sq)) cls.push('nx');
+    if (sq === lf || sq === lt) cls.push('last');
+    if (sq === sel) cls.push('sel');
+    if (sq === chk) cls.push('chk');
+    if (t.has(sq)) cls.push(abil ? 'a' : 't', v ? 'x' : '');
+    let inner = '';
+    const so = g.seal[0] === sq ? 0 : g.seal[1] === sq ? 1 : -1;
+    if (so >= 0) inner += `<svg viewBox="0 0 100 100" class="seal" style="--sf:${so ? '#2a2c33' : '#f6f1e6'}"><use href="#seal"/></svg>`;
+    if (v) inner += pcSvg(v);
+    const lab = g.sqName(sq) + (v ? ' ' + NAME[Math.abs(v)] + ' ' + (v > 0 ? 'أبيض' : 'أسود') : '') + (so >= 0 ? ' مختومة' : '');
+    h += `<button class="${cls.join(' ')}" data-sq="${sq}" aria-label="${lab}">${inner}</button>`;
+  }
+  $('board').innerHTML = h;
+  const files = 'ABCDEFGHI'.slice(0, N).split(''), ranks = Array.from({ length: N }, (_, i) => N - i);
+  $('fl').innerHTML = (flipped ? files.reverse() : files).map(x => `<span>${x}</span>`).join('');
+  $('rk').innerHTML = (flipped ? ranks.reverse() : ranks).map(x => `<span>${x}</span>`).join('');
+}
+
+function bar(side) {
+  const e = g.energy[side], on = st && !st.over && g.side === side;
+  const caps = g.stack.filter(u => u.cap && (u.cap > 0 ? 1 : 0) === side).map(u => pcSvg(u.cap)).join('');
+  const who = mode === 'pvp' ? SIDE[side] : human(side) ? 'أنت · ' + SIDE[side] : 'الذكاء الاصطناعي (' + LVL[level] + ') · ' + SIDE[side];
+  const nx = g.hasNexus(side) ? '<span class="chip">على Nexus: ‎+1 طاقة</span>' : '';
+  const think = on && thinking ? '<span class="chip">يفكّر…</span>' : '';
+  return { on, html: `<span class="who">${pcSvg(side ? -6 : 6)}${who}</span>${think}${nx}
+    <span class="en" title="الطاقة ${e} من 3"><svg><use href="#bolt"/></svg>${[0, 1, 2].map(i => `<i class="${i < e ? 'f' : ''}"></i>`).join('')}</span>
+    <div class="caps">${caps}</div>` };
+}
+function renderBars() {
+  const bottom = flipped ? 1 : 0;
+  for (const [id, s] of [['barBot', bottom], ['barTop', 1 - bottom]]) {
+    const b = bar(s), el = $(id);
+    el.innerHTML = b.html; el.classList.toggle('on', b.on);
+  }
+}
+
+function renderAct() {
+  const el = $('act');
+  if (!st) return;
+  if (st.over) { el.innerHTML = `<div class="msg">انتهت المباراة: ${overText()}</div>`; return; }
+  if (!human(g.side)) { el.innerHTML = `<div class="msg">دور ${SIDE[g.side]}: الذكاء الاصطناعي يفكّر…</div>`; return; }
+  let h = st.check ? `<div class="msg hot">قائد ${SIDE[g.side]} مهدَّد: يجب أن ينتهي هذا الدور والتهديد زائل.</div>` : '';
+  const v = sel >= 0 ? g.b[sel] : 0, p = Math.abs(v), last = log[log.length - 1];
+  if (g.phase === 1 && !v) {
+    h += `<div class="msg">استخدمت <span class="ltr">${last ? last.s : ''}</span>. الآن حرّك قطعة لإنهاء الدور.</div><div class="sub">يمكنك التراجع عن القدرة بزر «تراجع».</div>`;
+  } else if (!v) {
+    h += `<div class="msg">دور ${SIDE[g.side]}. اختر قطعة.</div><div class="sub">الطاقة ${g.energy[g.side]}/3 · ${g.rules.extra ? 'القدرة تكلّف 2 وتُستخدم قبل حركتك.' : 'القدرة تكلّف 2 وتحلّ محل الحركة.'}</div>`;
+  } else {
+    const a = ABIL[p];
+    h += `<div class="msg">${NAME[p]} على <span class="ltr">${g.sqName(sel)}</span>${abil ? ' · اختر هدف القدرة' : ''}</div>`;
+    if (a && g.phase === 0) {
+      const n = st.moves.filter(m => NX.mType(m) === a[2] && (a[2] === NX.CMD || NX.mFrom(m) === sel)).length;
+      const why = g.energy[g.side] < 2 ? 'تحتاج طاقة 2' : !n ? 'لا هدف قانوني الآن' : '';
+      h += `<div class="row"><button class="abtn ${abil === a[0] ? 'on' : ''}" id="bAb" ${why ? 'disabled' : ''}><svg><use href="#bolt"/></svg>${a[1]} · 2</button>${why ? `<span class="sub">${why}</span>` : ''}</div>`;
+      h += `<div class="sub">${PIECES.find(x => x[0] === p)[3]}${g.rules.extra ? ' ثم تحرّك في الدور نفسه.' : ' وتنهي دورك.'}</div>`;
+    }
+  }
+  el.innerHTML = h;
+  const ab = $('bAb');
+  if (ab) ab.onclick = () => { abil = abil ? null : ABIL[p][0]; render(); };
+}
+
+function renderLog() {
+  const turns = []; let cur = '';
+  for (const e of log) { cur = cur ? cur + ' › ' + e.s : e.s; if (!e.half) { turns.push(cur); cur = ''; } }
+  if (cur) turns.push(cur + ' …');
+  let h = '';
+  for (let i = 0; i < turns.length; i += 2) h += `<span>${i / 2 + 1}.</span><span>${turns[i]}</span><span>${turns[i + 1] || ''}</span>`;
+  const el = $('log'); el.innerHTML = h; el.scrollTop = el.scrollHeight;
+}
+
+function overText() {
+  if (st.reason === 'siege') return `حصار! فاز ${SIDE[st.winner]}`;
+  return REASON[st.reason];
+}
+function renderOver() {
+  const el = $('over');
+  if (!st || !st.over) { el.className = 'over'; el.hidden = true; return; }
+  el.hidden = false; el.className = 'over on';
+  el.innerHTML = `<div><h2>${st.reason === 'siege' ? 'حصار' : 'تعادل'}</h2><p>${overText()} بعد ${Math.ceil(g.ply / 2)} حركة.</p><div class="ctl" style="justify-content:center"><button class="btn pri" id="bAgain">مباراة جديدة</button><button class="btn" id="bClose">عرض الرقعة</button></div></div>`;
+  $('bAgain').onclick = openNew;
+  $('bClose').onclick = () => { el.className = 'over'; };
+}
+
+function renderRules() {
+  $('sub').textContent = OFFICIAL ? 'العب ضد الذكاء الاصطناعي أو مع صديق على الجهاز نفسه' : { v22: 'قواعد 2.2 · رقعة 8×8', v21: 'قواعد 2.1 · رقعة 8×8', v20: 'قواعد 2.0 · رقعة 8×8', v11: 'قواعد 1.1 · رقعة 9×9', v10: 'قواعد 1.0 الأصلية · رقعة 9×9' }[rules] + ' · نموذج أولي قابل للعب';
+  $('ruleN').textContent = g.nexus.map(x => g.sqName(x)).join(' ');
+  const CH = ['', 'الجندي', 'الوزير', 'الفيل', 'الحصان', 'الرخ', 'الملك'];
+  $('pcs').innerHTML = PIECES.map(([p, n, mv, ab]) => `<li>${pcSvg(p)}<div><b>${n} <span class="sub" style="font-weight:400">· شكل ${CH[p]}</span></b><small>${p === 1 && g.rules.double ? mv.replace('خانة للأمام إلى فارغة', 'خانة للأمام إلى فارغة، أو خانتان في أول حركة له') : p === 2 && g.rules.queen ? 'أي عدد من الخانات في أي اتجاه، دون قفز، مثل الوزير.' : p === 6 && g.rules.castle ? mv + ' ويستطيع التبييت مع العملاق كما في الشطرنج.' : mv}</small>${ab ? `<small style="color:var(--hot)">${p === 2 && g.rules.exg ? 'تبديل: يبادل موقعه مع حارس مجاور فقط.' : ab}</small>` : ''}</div></li>`).join('');
+  $('ruleA').textContent = g.rules.extra ? 'القدرة الخاصة تكلّف 2، وتُستخدم مرة واحدة كحد أقصى قبل حركتك في الدور نفسه.' : 'القدرة الخاصة تكلّف 2 وتحلّ محل حركتك في ذلك الدور.';
+}
+function render() { renderRules(); renderBoard(); renderBars(); renderAct(); renderLog(); renderOver(); $('bUndo').disabled = thinking || !g.stack.length; }
+
+function refresh() {
+  st = g.status(); sel = -1; abil = null;
+  render(); save();
+  if (!st.over && !human(g.side)) aiTurn();
+}
+
+function record(m) { log.push({ s: g.notation(m), half: g.rules.extra && NX.mType(m) !== NX.MV }); }
+function play(m) { record(m); g.make(m); refresh(); }
+
+function aiTurn() {
+  thinking = true; render();
+  const id = ++token, opts = NXAI.LEVELS[level];
+  const done = m => { if (id !== token) return; thinking = false; if (m) play(m); else render(); };
+  if (worker) { worker.onmessage = e => done(e.data.id === id ? e.data.move : 0); worker.postMessage({ id, rules, moves: g.stack.map(u => u.m), opts }); }
+  else setTimeout(() => { syncAI = syncAI || new NXAI.Searcher(19); const r = syncAI.think(g, opts); done(r && r.move); }, 40);
+}
+
+function startWorker() {
+  try {
+    const src = $('core').textContent + '\nvar SR=new NXAI.Searcher(19);onmessage=function(e){var g=new NX.Game(e.data.rules);e.data.moves.forEach(function(m){g.make(m)});var r=SR.think(g,e.data.opts);postMessage({id:e.data.id,move:r?r.move:0})};';
+    worker = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+    worker.onerror = () => { worker = null; if (thinking) { thinking = false; aiTurn(); } };
+  } catch (e) { worker = null; }
+}
+
+$('board').addEventListener('click', e => {
+  const c = e.target.closest('.cell'); if (!c || !st || st.over || thinking || !human(g.side)) return;
+  const sq = +c.dataset.sq, t = targets(), v = g.b[sq], mine = v && (v > 0) === (g.side === 0);
+  if (t.has(sq)) {
+    const ms = t.get(sq);
+    if (ms.length > 1) return askPromo(ms);
+    return play(ms[0]);
+  }
+  if (mine && sq !== sel) { sel = sq; abil = null; }
+  else { sel = -1; abil = null; }
+  render();
+});
+
+function askPromo(ms) {
+  pendingPromo = ms;
+  const sgn = g.side ? -1 : 1;
+  $('oPro').innerHTML = ms.map((m, i) => `<button data-i="${i}">${pcSvg(sgn * NX.mPromo(m))}${NAME[NX.mPromo(m)]}</button>`).join('');
+  $('dPro').classList.add('on');
+}
+$('oPro').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || !pendingPromo) return;
+  const m = pendingPromo[+b.dataset.i]; pendingPromo = null; $('dPro').classList.remove('on'); play(m);
+});
+
+let pick = {};
+function openNew() {
+  pick = { mode, level, rules };
+  for (const [box, key] of PICKS)
+    for (const b of $(box).querySelectorAll('button')) b.classList.toggle('on', b.dataset.v === pick[key]), b.classList.add('opt');
+  $('dNew').classList.add('on');
+}
+const PICKS = [['oMode', 'mode'], ['oLvl', 'level'], ['oRules', 'rules']].filter(x => $(x[0]));
+for (const [box, key] of PICKS)
+  $(box).addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    pick[key] = b.dataset.v;
+    for (const x of $(box).querySelectorAll('button')) x.classList.toggle('on', x === b);
+  });
+$('bStart').onclick = () => {
+  mode = pick.mode; level = pick.level; rules = pick.rules; flipped = mode === 'ai-b';
+  token++; thinking = false; g = new NX.Game(rules); log = [];
+  $('dNew').classList.remove('on'); refresh();
+};
+$('bCancel').onclick = () => $('dNew').classList.remove('on');
+$('bNew').onclick = openNew;
+$('bFlip').onclick = () => { flipped = !flipped; save(); render(); };
+$('bUndo').onclick = () => {
+  if (thinking || !g.stack.length) return;
+  do { g.unmake(); log.pop(); } while (mode !== 'pvp' && g.stack.length && !(human(g.side) && g.phase === 0));
+  refresh();
+};
+
+
+const STATS = null, sEl = $('stats');
+if (sEl) { if (STATS) sEl.innerHTML = STATS; else sEl.remove(); }
+
+startWorker();
+load();
+refresh();
+}
+</script>
+</body>
+</html>

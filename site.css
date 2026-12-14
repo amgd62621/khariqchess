@@ -1,0 +1,41 @@
+/* Shared styles for شطرنج الخارق website pages (home, rules, privacy) and the site bar on the game page */
+.sitenav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1240px;margin:0 auto;padding:12px 16px}
+.sitenav .brand{display:inline-flex;align-items:center;gap:8px;font:700 20px/1 "Reem Kufi","IBM Plex Sans Arabic",sans-serif;color:inherit;text-decoration:none}
+.sitenav .brand img{border-radius:7px}
+.sitenav .links{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.sitenav .links a,.sitenav .install{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border-radius:10px;color:inherit;text-decoration:none;font:500 16px "IBM Plex Sans Arabic",sans-serif;border:0;background:none;cursor:pointer}
+.sitenav .links a:hover{background:rgb(127 127 127/.14)}
+.sitenav .install{border:1.5px solid currentColor}
+.sitenav a:focus-visible,.sitenav button:focus-visible{outline:3px solid #2fc7b2;outline-offset:2px}
+.iostip{position:fixed;inset-inline:16px;bottom:16px;z-index:20;background:#1f2228;color:#ece7dc;border-radius:14px;padding:14px 16px;font:15px/1.6 "IBM Plex Sans Arabic",sans-serif;box-shadow:0 10px 30px rgb(0 0 0/.35)}
+.iostip button{float:inline-end;min-height:36px;background:none;border:1px solid #ece7dc;color:inherit;border-radius:8px;padding:0 10px;margin-inline-start:10px;font:inherit}
+
+/* static boards drawn by site.js */
+.sboard{direction:ltr;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));aspect-ratio:1;border-radius:6px;overflow:hidden;background:#b9996f}
+.sboard i{position:relative;display:grid;place-items:center;background:#e6d9bf;aspect-ratio:1}
+.sboard i.d{background:#b9996f}
+.sboard i.nx{background:color-mix(in srgb,#e6d9bf 70%,#2fc7b2)}
+.sboard i.d.nx{background:color-mix(in srgb,#b9996f 70%,#2fc7b2)}
+.sboard i.nx::before{content:"";position:absolute;width:46%;height:46%;border:2px solid #0b8274;transform:rotate(45deg)}
+.sboard svg{position:relative;grid-area:1/1;width:88%;height:88%}
+.sboard svg.pc{filter:drop-shadow(0 2px 1.5px rgb(0 0 0/.35))}
+.sboard svg.sl{width:72%;height:72%}
+.sframe{background:#26221d;border-radius:14px;padding:8px;box-shadow:0 14px 40px rgb(0 0 0/.35)}
+.pc.w{--tok:#f8f3e9;--gly:#1d1a16;--rimc:#1d1a16}
+.pc.b{--tok:#23252c;--gly:#f3ecdc;--rimc:#08090b}
+
+/* content pages */
+body.page{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.page *{box-sizing:border-box;min-width:0}
+.page h1,.page h2,.page h3{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;line-height:1.1;margin:0}
+.page a{color:var(--acc)}
+.page .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.page .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;font:700 17px "IBM Plex Sans Arabic",sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer}
+.page .btn.pri{background:#2fc7b2;color:#10241f}
+.page .btn.ghost{border-color:currentColor;color:inherit;background:transparent}
+.page .btn:focus-visible{outline:3px solid #2fc7b2;outline-offset:3px}
+.page footer{background:#1a1815;color:#cfc6b6;padding:28px 0 36px;font-size:15px}
+.page footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.page footer nav{display:flex;gap:6px 18px;flex-wrap:wrap}
+.page footer a{color:#ece7dc}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
